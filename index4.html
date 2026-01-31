@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeForSax7 - Official Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #000000;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        /* BACKGROUND MATRIX SUPER RAMAI */
+        .bg-container {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        .matrix-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(0, 10, 0, 0.6), rgba(0, 0, 0, 0.9));
+        }
+
+        /* EFEK KODE MATRIX YANG JATUH */
+        .matrix-code {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .code-line {
+            position: absolute;
+            color: #00ff41;
+            font-family: monospace;
+            font-size: 12px;
+            writing-mode: vertical-rl;
+            text-orientation: upright;
+            animation: codeFall linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes codeFall {
+            0% { transform: translateY(-100%); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(100%); opacity: 0; }
+        }
+
+        /* EFEK TITIK BANYAK BANGET */
+        .dot {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: #00ff41;
+            border-radius: 50%;
+            animation: dotFlicker 2s ease infinite alternate;
+        }
+
+        @keyframes dotFlicker {
+            0% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+            100% { opacity: 0.2; transform: scale(1); }
+        }
+
+        /* EFEK GLOW LINGKARAN */
+        .circle-glow {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0, 255, 65, 0.1) 0%, transparent 70%);
+            animation: circlePulse 8s ease infinite alternate;
+        }
+
+        @keyframes circlePulse {
+            0% { transform: scale(1); opacity: 0.3; }
+            100% { transform: scale(1.5); opacity: 0.6; }
+        }
+
+        /* KARTU PROFIL HITAM */
+        .profile-card {
+            background: linear-gradient(135deg, rgba(15, 15, 15, 0.95), rgba(0, 0, 0, 0.98));
+            backdrop-filter: blur(20px);
+            border: 2px solid #00ff41;
+            border-radius: 20px;
+            width: 100%;
+            max-width: 400px;
+            padding: 35px;
+            position: relative;
+            z-index: 1;
+            animation: cardPulse 3s ease infinite alternate;
+            box-shadow: 
+                0 0 20px rgba(0, 255, 65, 0.4),
+                0 0 40px rgba(0, 255, 65, 0.2),
+                0 0 60px rgba(0, 255, 65, 0.1),
+                inset 0 0 15px rgba(0, 20, 0, 0.8);
+        }
+
+        @keyframes cardPulse {
+            0% { box-shadow: 0 0 20px rgba(0, 255, 65, 0.4), 0 0 40px rgba(0, 255, 65, 0.2), inset 0 0 15px rgba(0, 20, 0, 0.8); }
+            100% { box-shadow: 0 0 35px rgba(0, 255, 65, 0.6), 0 0 70px rgba(0, 255, 65, 0.3), inset 0 0 15px rgba(0, 20, 0, 0.8); }
+        }
+
+        /* FOTO PROFIL DENGAN EFEK BANYAK */
+        .profile-img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            display: block;
+            border: 3px solid #00ff41;
+            object-fit: cover;
+            position: relative;
+            animation: imgEffect 5s ease infinite alternate;
+        }
+
+        .profile-img::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, transparent, rgba(0, 255, 65, 0.2), transparent);
+            animation: ringRotate 8s linear infinite;
+        }
+
+        @keyframes imgEffect {
+            0% { 
+                border-color: #00ff41; 
+                box-shadow: 0 0 20px rgba(0, 255, 65, 0.5), 0 0 40px rgba(0, 255, 65, 0.2); 
+                transform: scale(1) rotate(0deg);
+            }
+            100% { 
+                border-color: #00cc33; 
+                box-shadow: 0 0 30px rgba(0, 255, 65, 0.8), 0 0 60px rgba(0, 255, 65, 0.4); 
+                transform: scale(1.05) rotate(2deg);
+            }
+        }
+
+        @keyframes ringRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* NAMA & BIO */
+        .username {
+            color: #ffffff;
+            text-align: center;
+            font-size: 32px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+            animation: textGlow 2s ease infinite alternate;
+            position: relative;
+        }
+
+        .username::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 25%;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ff41, transparent);
+            animation: lineGlow 3s ease infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 5px rgba(0, 255, 65, 0.7), 0 0 10px rgba(0, 255, 65, 0.5); }
+            100% { text-shadow: 0 0 10px rgba(0, 255, 65, 0.9), 0 0 20px rgba(0, 255, 65, 0.7); }
+        }
+
+        @keyframes lineGlow {
+            0% { width: 30%; left: 35%; opacity: 0.5; }
+            100% { width: 50%; left: 25%; opacity: 1; }
+        }
+
+        .bio {
+            color: #cccccc;
+            text-align: center;
+            font-size: 14px;
+            margin-bottom: 35px;
+            letter-spacing: 1px;
+            animation: bioFade 4s ease infinite alternate;
+        }
+
+        @keyframes bioFade {
+            0% { opacity: 0.7; transform: scale(1); }
+            100% { opacity: 1; transform: scale(1.02); }
+        }
+
+        /* TOMBOL SOSIAL MEDIA DENGAN EFEK BANYAK */
+        .social-btn {
+            background: rgba(25, 25, 25, 0.8);
+            border: 2px solid #00ff41;
+            border-radius: 15px;
+            padding: 18px;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: btnAnimate 1s ease forwards;
+            opacity: 0;
+            transform: translateY(10px);
+            text-decoration: none;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-btn:nth-child(1) { animation-delay: 0.3s; }
+        .social-btn:nth-child(2) { animation-delay: 0.6s; }
+        .social-btn:nth-child(3) { animation-delay: 0.9s; }
+        .social-btn:nth-child(4) { animation-delay: 1.2s; }
+
+        @keyframes btnAnimate {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* EFEK GARIS DI TOMBOL */
+        .social-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(0, 255, 65, 0.1), transparent);
+            animation: btnShine 3s ease infinite;
+        }
+
+        @keyframes btnShine {
+            100% { left: 100%; }
+        }
+
+        .social-btn:hover {
+            background: rgba(0, 255, 65, 0.2);
+            border-color: #ffffff;
+            transform: scale(1.03);
+            box-shadow: 0 0 20px rgba(0, 255, 65, 0.6), 0 0 40px rgba(0, 255, 65, 0.3);
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .btn-icon {
+            font-size: 20px;
+            color: #00ff41;
+            margin-right: 15px;
+            transition: all 0.3s ease;
+            animation: iconSpin 8s linear infinite;
+        }
+
+        @keyframes iconSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .social-btn:hover .btn-icon {
+            color: #ffffff;
+            animation: iconJump 0.5s ease forwards;
+        }
+
+        @keyframes iconJump {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-5px) rotate(15deg); }
+            100% { transform: translateY(0) rotate(15deg); }
+        }
+
+        .btn-text {
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover .btn-text {
+            color: #00ff41;
+        }
+
+        .btn-arrow {
+            color: #00ff41;
+            font-size: 18px;
+            transition: all 0.3s ease;
+        }
+
+        .social-btn:hover .btn-arrow {
+            color: #ffffff;
+            transform: translateX(8px) rotate(90deg);
+        }
+
+        /* FONT IMPORT */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+        @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+    </style>
+</head>
+<body>
+    <div class="bg-container">
+        <div class="matrix-bg"></div>
+        <div class="matrix-code" id="codeContainer"></div>
+    </div>
+
+    <div class="profile-card">
+        <!-- FOTO PROFIL (GANTI LINKNYA BOS!) -->
+        <img src="https://i.imgur.com/5aXWooa.jpeg" alt="WeForSax7" class="profile-img">
+
+        <!-- NAMA & BIO -->
+        <h1 class="username">weforsax7</h1>
+        <p class="bio">SELAMAT DATANG BOS DI WEB KU ADA YANG BISA SAYA BANTU</p>
+
+        <!-- TOMBOL SOSIAL MEDIA (GANTI LINKNYA!) -->
+        <a href="https://instagram.com/weforsax7" target="_blank" class="social-btn">
+            <div class="btn-left">
+                <i class="fab fa-instagram btn-icon"></i>
+                <span class="btn-text">Instagram</span>
+            </div>
+            <i class="fas fa-arrow-right btn-arrow"></i>
+        </a>
+
+        <a href="https://wa.me/6282113330804" target="_blank" class="social-btn">
+            <div class="btn-left">
+                <i class="fab fa-whatsapp btn-icon"></i>
+                <span class="btn-text">WhatsApp</span>
+            </div>
+            <i class="fas fa-arrow-right btn-arrow"></i>
+        </a>
+
+        <a href="mailto:weforsax7@email.com" target="_blank" class="social-btn">
+            <div class="btn-left">
+                <i class="fas fa-envelope btn-icon"></i>
+                <span class="btn-text">Gmail</span>
+            </div>
+            <i class="fas fa-arrow-right btn-arrow"></i>
+        </a>
+
+        <a href="https://t.me/WeForSax17" target="_blank" class="social-btn">
+            <div class="btn-left">
+                <i class="fab fa-telegram btn-icon"></i>
+                <span class="btn-text">Telegram</span>
+            </div>
+            <i class="fas fa-arrow-right btn-arrow"></i>
+        </a>
+    </div>
+
+    <!-- SCRIPT ANIMASI SUPER RAMAI -->
+    <script>
+        // BUAT EFEK KODE MATRIX YANG JATUH
+        function createMatrixCode() {
+            const container = document.getElementById('codeContainer');
+            const chars = '0123456789ABCDEF';
+            const lineCount = 80; // BANYAK BARIS KODE
+            
+            for(let i=0; i<lineCount; i++) {
+                const line = document.createElement('div');
+                line.classList.add('code-line');
+                
+                // BUAT TEKS KODE
+                let codeText = '';
+                const length = Math.floor(Math.random() * 30) + 10;
+                for(let j=0; j<length; j++) {
+                    codeText += chars[Math.floor(Math.random() * chars.length)];
+                }
+                line.textContent = codeText;
+                
+                // SET POSISI & KECEPATAN
+                line.style.left = `${Math.random() * 100}%`;
+                line.style.fontSize = `${Math.random() * 6 + 8}px`;
+                const duration = Math.random() * 15 + 5;
+                line.style.animationDuration = `${duration}s`;
+                line.style.animationDelay =
